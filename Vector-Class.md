@@ -102,7 +102,7 @@ Frees the memory allocated for the vector elements.
 
 ## Operator Overloads
 
-### Value Insertion operator (`<<`)
+### Value insertion operator (`<<`)
 Adds a value to the vector and supports chaining.
 
 ```cpp
@@ -216,12 +216,12 @@ astra::Vector v = {4.0, 8.0};
 astra::Vector result = v / 2.0; // Divides each element by 2.
 ```
 
-### Access operator (`[]`)
+### Element access operator (`[]`)
 Accesses an element at a specified index.
 
 ```cpp
-double& operator[](int i);
-const double& operator[](int i) const;
+double& operator[](int i); // read and write access to element i
+const double& operator[](int i) const; // read only access to element i
 ```
 **Returns:** The value at the specified index.
 **Params:**
