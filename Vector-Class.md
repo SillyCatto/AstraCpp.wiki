@@ -28,6 +28,7 @@ Initializes a vector with the specified size, with all elements set to zero.
 Vector(int size);
 ```
 **Returns:** A vector object with all elements initialized to zero.
+
 **Params:**
 - `size`: The number of elements in the vector.
 
@@ -46,6 +47,7 @@ Initializes a vector with values from a given array.
 Vector(int size, const double values[]);
 ```
 **Returns:** A vector object initialized with the provided values.
+
 **Params:**
 - `size`: The size of the array and the vector.
 - `values`: The array of values used to initialize the vector.
@@ -66,6 +68,7 @@ Performs a deep copy of another vector.
 Vector(const Vector& other);
 ```
 **Returns:** A new vector object copied from the source vector.
+
 **Params:**
 - `other`: The vector to copy.
 
@@ -82,6 +85,7 @@ Initializes a vector with values provided in an initializer list.
 Vector(std::initializer_list<double> values);
 ```
 **Returns:** A vector object initialized with the given values.
+
 **Params:**
 - `values`: An initializer list containing the values.
 
@@ -109,6 +113,7 @@ Adds a value to the vector and supports chaining.
 Vector& operator<<(double val);
 ```
 **Returns:** A reference to the vector.
+
 **Params:**
 - `val`: The value to add.
 
@@ -128,6 +133,7 @@ Adds a value to the vector and supports chaining.
 Vector& operator,(double val);
 ```
 **Returns:** A reference to the vector.
+
 **Params:**
 - `val`: The value to add.
 
@@ -144,6 +150,7 @@ Calculates the dot product of two vectors.
 double operator*(const Vector& other) const;
 ```
 **Returns:** The dot product result.
+
 **Params:**
 - `other`: The vector to calculate the dot product with.
 
@@ -164,6 +171,7 @@ Adds this vector to another vector.
 Vector operator+(const Vector& other) const;
 ```
 **Returns:** A new vector resulting from the addition.
+
 **Params:**
 - `other`: The vector to add.
 
@@ -184,6 +192,7 @@ Subtracts another vector from this vector.
 Vector operator-(const Vector& other) const;
 ```
 **Returns:** A new vector resulting from the subtraction.
+
 **Params:**
 - `other`: The vector to subtract.
 
@@ -204,6 +213,7 @@ Divides the vector by a scalar value.
 Vector operator/(double scalar) const;
 ```
 **Returns:** A new vector divided by the scalar.
+
 **Params:**
 - `scalar`: The scalar divisor.
 
@@ -224,6 +234,7 @@ double& operator[](int i); // read and write access to element i
 const double& operator[](int i) const; // read only access to element i
 ```
 **Returns:** The value at the specified index.
+
 **Params:**
 - `i`: The index of the element to access.
 
@@ -243,6 +254,7 @@ Calculates the cross product of two 3-dimensional vectors.
 Vector operator^(const Vector& other) const;
 ```
 **Returns:** A new vector as the cross product result.
+
 **Params:**
 - `other`: The vector to calculate the cross product with.
 
@@ -263,6 +275,7 @@ Assigns another vector to this vector (deep copy).
 Vector& operator=(const Vector& other);
 ```
 **Returns:** Reference to this vector after assignment.
+
 **Params:**
 - `other`: The vector to assign from.
 
@@ -280,6 +293,7 @@ Checks if this vector is equal to another vector.
 bool operator==(const Vector& other) const;
 ```
 **Returns:** `true` if vectors are equal, `false` otherwise.
+
 **Params:**
 - `other`: The vector to compare with.
 
@@ -297,6 +311,7 @@ Checks if this vector is not equal to another vector.
 bool operator!=(const Vector& other) const;
 ```
 **Returns:** `true` if vectors are not equal, `false` otherwise.
+
 **Params:**
 - `other`: The vector to compare with.
 
@@ -315,6 +330,7 @@ friend Vector operator*(const Vector& vec, double scalar);
 friend Vector operator*(double scalar, const Vector& vec);
 ```
 **Returns:** A new vector resulting from scaling the original vector by the scalar.
+
 **Params:**
 - `vec`: The vector to be scaled.
 - `scalar`: The scalar value to multiply with each element of the vector.
@@ -332,6 +348,7 @@ Prints the vector to an output stream.
 friend std::ostream& operator<<(std::ostream& os, const Vector& vec);
 ```
 **Returns:** The output stream with the vector representation.
+
 **Params:**
 - `os`: The output stream.
 - `vec`: The vector to output.
@@ -349,6 +366,7 @@ Reads a vector from an input stream.
 friend std::istream& operator>>(std::istream& in, Vector& vec);
 ```
 **Returns:** The input stream with the vector data read.
+
 **Params:**
 - `in`: The input stream.
 - `vec`: The vector to read.
@@ -366,6 +384,7 @@ Multiplies a matrix with a vector.
 Vector operator*(const Matrix& mat, const Vector& vec);
 ```
 **Returns:** A new vector resulting from the matrix-vector multiplication.
+
 **Params:**
 - `mat`: The matrix to multiply.
 - `vec`: The vector to multiply.
@@ -491,6 +510,7 @@ Calculates the angle between two vectors in radians.
 static double angle(const Vector& v1, const Vector& v2);
 ```
 **Returns:** The angle in radians between the two vectors.
+
 **Params:**
 - `v1`: The first vector.
 - `v2`: The second vector.
@@ -513,6 +533,7 @@ Calculates the angle between two vectors in degrees.
 static double angle_deg(const Vector& v1, const Vector& v2);
 ```
 **Returns:** The angle in degrees between the two vectors.
+
 **Params:**
 - `v1`: The first vector.
 - `v2`: The second vector.
