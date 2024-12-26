@@ -118,7 +118,7 @@ Frees the memory allocated for the matrix elements.
 
 ## Operator Overloads
 
-### Insertion operator (`<<`)
+### Value insertion operator (`<<`)
 Inserts a value into the matrix.
 
 ```cpp
