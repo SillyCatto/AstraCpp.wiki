@@ -1,447 +1,373 @@
 ## Properties
----
+
 ```cpp
 private:
   int rows;
   int cols;
   int current_index;
-  double* values;
+  double* values
 ```
 
+### rows
+**Type:** `int`
+Represents the number of rows in the matrix.
+
+### cols
+**Type:** `int`
+Represents the number of columns in the matrix.
+
+### current_index
+**Type:** `int`
+Tracks the current index for insertion operations.
+
+### values
+**Type:** `double*`
+Pointer to the dynamically allocated array storing the matrix elements.
+
 ## Constructors
----
+
 ### Construct using number of rows and columns
+Initializes a matrix with the specified number of rows and columns, with all elements set to zero.
+
 ```cpp
 Matrix(int row, int col);
 ```
-**Behavior:**
-Constructs a `row * col` matrix, setting all elements to zero.
+**Returns:** A matrix object with all elements initialized to zero.
 
-**Usage:**
+**Params:**
+- `row`: The number of rows in the matrix.
+- `col`: The number of columns in the matrix.
+
+**Throws:**
+- `astra::internals::exceptions::invalid_size` if `row <= 0` or `col <= 0`.
+
+**Example usage:**
 ```cpp
-Matrix mat(3, 3); // Creates a 3x3 matrix with all elements set to 0.
+astra::Matrix m(3, 3); // Creates a 3x3 matrix with all elements set to 0.
 ```
 
-### Construct using number of rows, columns, and an array of values
+### Construct using an array of values
+Initializes a matrix with values from a given array.
+
 ```cpp
 Matrix(int row, int col, const double values[]);
 ```
-**Behavior:**
-Initializes a `row * col` matrix with the provided array of values.
+**Returns:** A matrix object initialized with the provided values.
 
-**Usage:**
+**Params:**
+- `row`: The number of rows in the matrix.
+- `col`: The number of columns in the matrix.
+- `values`: An array of values used to initialize the matrix.
+
+**Throws:**
+- `astra::internals::exceptions::invalid_size` if `row <= 0` or `col <= 0`.
+
+**Example usage:**
 ```cpp
-double vals[] = {1.0, 2.0, 3.0, 4.0};
-Matrix mat(2, 2, vals); // Creates a 2x2 matrix initialized with the values in vals.
+double arr[] = {1.0, 2.0, 3.0, 4.0, 5.0, 6.0};
+astra::Matrix m(2, 3, arr); // Creates a 2x3 matrix initialized with the values.
 ```
 
-### Construct using number of rows, columns, and a list of values
+### Construct using an initializer list
+Initializes a matrix with values provided in an initializer list.
+
 ```cpp
 Matrix(int row, int col, std::initializer_list<double> values);
 ```
-**Behavior:**
-Initializes a `row * col` matrix with the provided initializer list.
+**Returns:** A matrix object initialized with the given values.
 
-**Usage:**
+**Params:**
+- `row`: The number of rows in the matrix.
+- `col`: The number of columns in the matrix.
+- `values`: An initializer list containing the values.
+
+**Throws:**
+- `astra::internals::exceptions::invalid_size` if `row <= 0` or `col <= 0`.
+
+**Example usage:**
 ```cpp
-Matrix mat(2, 2, {1.0, 2.0,
-                  3.0, 4.0}); // Creates a 2x2 matrix with the specified values.
+astra::Matrix m(2, 2, {1.0, 2.0, 3.0, 4.0}); // Creates a 2x2 matrix with the given values.
 ```
 
-### Copy Constructor
+### Copy constructor
+Performs a deep copy of another matrix.
+
 ```cpp
 Matrix(const Matrix& other);
 ```
-**Behavior:**
-Creates a deep copy of the provided matrix.
+**Returns:** A new matrix object copied from the source matrix.
 
-**Usage:**
+**Params:**
+- `other`: The matrix to copy.
+
+**Example usage:**
 ```cpp
-Matrix mat1(2, 2, {1.0, 2.0,
-                   3.0, 4.0});
-Matrix mat2 = mat1; // Creates a copy of mat1.
+astra::Matrix m1(2, 2, {1.0, 2.0, 3.0, 4.0});
+astra::Matrix m2 = m1; // Copies m1 into m2.
 ```
 
-## Destructors
----
-### Matrix Destructor
+## Destructor
+
+### Free allocated memory
+Frees the memory allocated for the matrix elements.
+
 ```cpp
 ~Matrix();
 ```
-**Behavior:**
-Releases the dynamically allocated memory used for storing matrix values.
-
-**Usage:**
-Automatically called when a `Matrix` object goes out of scope.
+**Notes:** Called automatically when a matrix object goes out of scope.
 
 ## Operator Overloads
----
-### Insert a value into the matrix
+
+### Insertion operator (`<<`)
+Inserts a value into the matrix.
+
 ```cpp
 Matrix& operator<<(double val);
+```
+**Returns:** A reference to the matrix object.
+
+**Params:**
+- `val`: The value to insert.
+
+**Throws:**
+- `astra::internals::exceptions::init_out_of_range` if the current index exceeds the total number of elements.
+
+**Example usage:**
+```cpp
+astra::Matrix m(2, 2);
+m << 1.0 << 2.0 << 3.0 << 4.0; // Inserts values into the matrix.
+```
+
+### Comma operator (`,`)
+Adds a value to the matrix and supports chaining.
+
+```cpp
 Matrix& operator,(double val);
 ```
-**Behavior:**
-Allows values to be inserted into the matrix sequentially.
+**Returns:** A reference to the matrix.
 
-**Usage:**
+**Params:**
+- `val`: The value to add.
+
+**Example usage:**
 ```cpp
-Matrix mat(2, 2);
-mat << 1.0, 2.0,
-       3.0, 4.0; // Populates the matrix with these values.
+astra::Matrix m(2, 2);
+m, 1.0, 2.0, 3.0, 4.0; // Inserts values into the matrix.
 ```
 
-### Access or modify matrix values
+### Access operator (`()`)
+Accesses an element at a specified row and column.
+
 ```cpp
 double& operator()(int i, int j);
 const double& operator()(int i, int j) const;
 ```
-**Behavior:**
-Provides access to matrix elements using row and column indices.
+**Returns:** A reference to the value at the specified row and column.
 
-**Usage:**
+**Params:**
+- `i`: The row index.
+- `j`: The column index.
+
+**Throws:**
+- `astra::internals::exceptions::index_out_of_range` if `i` or `j` is out of bounds.
+
+**Example usage:**
 ```cpp
-Matrix mat(2, 2, {1.0, 2.0, 3.0, 4.0});
-mat(0, 0) = 5.0; // Modifies the first element.
-std::cout << mat(0, 1); // Outputs 2.0.
+astra::Matrix m(2, 2, {1.0, 2.0, 3.0, 4.0});
+double val = m(0, 1); // Accesses the value in the first row, second column.
+m(1, 1) = 5.0; // Modifies the value in the second row, second column.
 ```
 
-### Matrix addition
+### Addition operator (`+`)
+Adds two matrices.
+
 ```cpp
 Matrix operator+(const Matrix& other) const;
 ```
-**Behavior:**
-Adds two matrices of the same size element-wise.
+**Returns:** A new matrix resulting from the addition.
 
-**Usage:**
+**Params:**
+- `other`: The matrix to add.
+
+**Throws:**
+- `astra::internals::exceptions::matrix_size_mismatch` if the matrices are not of the same size.
+
+**Example usage:**
 ```cpp
-Matrix mat1(2, 2, {1.0, 2.0,
-                   3.0, 4.0});
-Matrix mat2(2, 2, {4.0, 3.0,
-                   2.0, 1.0});
-Matrix sum = mat1 + mat2; // sum = {5.0, 5.0, 5.0, 5.0}
+astra::Matrix m1(2, 2, {1.0, 2.0, 3.0, 4.0});
+astra::Matrix m2(2, 2, {5.0, 6.0, 7.0, 8.0});
+astra::Matrix result = m1 + m2; // Adds m1 and m2.
 ```
 
-### Matrix subtraction
+### Subtraction operator (`-`)
+Subtracts one matrix from another.
+
 ```cpp
 Matrix operator-(const Matrix& other) const;
 ```
-**Behavior:**
-Subtracts one matrix from another of the same size element-wise.
+**Returns:** A new matrix resulting from the subtraction.
 
-**Usage:**
+**Params:**
+- `other`: The matrix to subtract.
+
+**Throws:**
+- `astra::internals::exceptions::matrix_size_mismatch` if the matrices are not of the same size.
+
+**Example usage:**
 ```cpp
-Matrix mat1(2, 2, {4.0, 3.0,
-                   2.0, 1.0});
-Matrix mat2(2, 2, {1.0, 2.0,
-                   3.0, 4.0});
-Matrix diff = mat1 - mat2; // diff = {3.0, 1.0, -1.0, -3.0}
+astra::Matrix m1(2, 2, {5.0, 6.0, 7.0, 8.0});
+astra::Matrix m2(2, 2, {1.0, 2.0, 3.0, 4.0});
+astra::Matrix result = m1 - m2; // Subtracts m2 from m1.
 ```
 
-### Matrix multiplication
+### Multiplication operator (`*`)
+Multiplies two matrices.
+
 ```cpp
 Matrix operator*(const Matrix& other) const;
 ```
-**Behavior:**
-Performs matrix multiplication. The number of columns in the left matrix must equal the number of rows in the right matrix.
+**Returns:** A new matrix resulting from the multiplication.
 
-**Usage:**
+**Params:**
+- `other`: The matrix to multiply.
+
+**Throws:**
+- `astra::internals::exceptions::matrix_multiplication_size_mismatch` if the number of columns in the current matrix does not match the number of rows in the `other` matrix.
+
+**Example usage:**
 ```cpp
-Matrix mat1(2, 3, {1, 2, 3, 4, 5, 6});
-Matrix mat2(3, 2, {7, 8, 9, 10, 11, 12});
-Matrix product = mat1 * mat2; // Resulting matrix will be 2x2.
+astra::Matrix m1(2, 3, {1.0, 2.0, 3.0, 4.0, 5.0, 6.0});
+astra::Matrix m2(3, 2, {7.0, 8.0, 9.0, 10.0, 11.0, 12.0});
+astra::Matrix result = m1 * m2; // Multiplies m1 and m2.
 ```
 
-### Assignment operator
+### Assignment operator (`=`)
+Assigns another matrix to this matrix (deep copy).
+
 ```cpp
 Matrix& operator=(const Matrix& other);
 ```
-**Behavior:**
-Assigns one matrix to another, performing a deep copy.
+**Returns:** A reference to this matrix after assignment.
 
-**Usage:**
+**Params:**
+- `other`: The matrix to assign from.
+
+**Example usage:**
 ```cpp
-Matrix mat1(2, 2, {1.0, 2.0, 3.0, 4.0});
-Matrix mat2;
-mat2 = mat1; // Copies the contents of mat1 to mat2.
+astra::Matrix m1(2, 2, {1.0, 2.0, 3.0, 4.0});
+astra::Matrix m2;
+m2 = m1; // Assigns m1 to m2.
 ```
 
-### Equality operators
+### Equality operator (`==`)
+Checks if two matrices are equal.
+
 ```cpp
 bool operator==(const Matrix& other) const;
+```
+**Returns:** `true` if the matrices are equal, `false` otherwise.
+
+**Params:**
+- `other`: The matrix to compare with.
+
+**Example usage:**
+```cpp
+astra::Matrix m1(2, 2, {1.0, 2.0, 3.0, 4.0});
+astra::Matrix m2(2, 2, {1.0, 2.0, 3.0, 4.0});
+bool isEqual = (m1 == m2); // Returns true.
+```
+
+### Inequality operator (`!=`)
+Checks if two matrices are not equal.
+
+```cpp
 bool operator!=(const Matrix& other) const;
 ```
-**Behavior:**
-Compares two matrices for equality or inequality.
+**Returns:** `true` if the matrices are not equal, `false` otherwise.
 
-**Usage:**
+**Params:**
+- `other`: The matrix to compare with.
+
+**Example usage:**
 ```cpp
-Matrix mat1(2, 2, {1.0, 2.0, 3.0, 4.0});
-Matrix mat2(2, 2, {1.0, 2.0, 3.0, 4.0});
-if (mat1 == mat2) { /* Matrices are equal */ }
+astra::Matrix m1(2, 2, {1.0, 2.0, 3.0, 4.0});
+astra::Matrix m2(2, 2, {4.0, 3.0, 2.0, 1.0});
+bool isNotEqual = (m1 != m2); // Returns true.
 ```
 
-## Matrix Functions
----
-### Get the number of rows
+### Scalar multiplication operator (`*`)
+Multiplies each element of the matrix by a scalar.
+
 ```cpp
-int num_row() const;
+friend Matrix operator*(const Matrix& mat, double scalar);
+friend Matrix operator*(double scalar, const Matrix& mat);
 ```
-**Behavior:**
-Returns the number of rows in the matrix.
+**Returns:** A new matrix resulting from scaling the original matrix by the scalar.
 
-**Usage:**
+**Params:**
+- `mat`: The matrix to be scaled.
+- `scalar`: The scalar value to multiply with each element of the matrix.
+
+**Example usage:**
 ```cpp
-Matrix mat(3, 4);
-int rows = mat.num_row(); // rows = 3
-```
-
-### Get the number of columns
-```cpp
-int num_col() const;
-```
-
-**Behavior:**
-Returns the number of columns in the matrix.
-
-**Usage:**
-```cpp
-Matrix mat(3, 4);
-int cols = mat.num_col(); // cols = 4
+astra::Matrix m(2, 2, {1.0, 2.0, 3.0, 4.0});
+astra::Matrix result = m * 2.0; // Multiplies each element by 2.
 ```
 
-### Replace occurrences of a value
+### Scalar division operator (`/`)
+Divides each element of the matrix by a scalar.
+
 ```cpp
-void replace(double old_val, double new_val);
+friend Matrix operator/(const Matrix& mat, double scalar);
 ```
-**Behavior:**
-Replaces all occurrences of old_val in the matrix with new_val. If old_val is not present, the matrix remains unchanged.
+**Returns:** A new matrix resulting from dividing the original matrix by the scalar.
 
-**Usage:**
+**Params:**
+- `mat`: The matrix to divide.
+- `scalar`: The scalar value to divide each element by.
+
+**Throws:**
+- `astra::internals::exceptions::zero_division` if the scalar is zero.
+
+**Example usage:**
 ```cpp
-Matrix mat(2, 2, {1, 2, 2, 4});
-mat.replace(2, 5);
-// Matrix becomes:
-// [1, 5]
-// [5, 4]
-```
-
-### Get the sum of all elements
-```cpp
-double sum() const;
-```
-**Behavior:**
-Returns the sum of all elements in the matrix.
-
-**Usage:**
-```cpp
-
-Matrix mat(2, 2, {1, 2, 3, 4});
-double total = mat.sum(); // total = 10
+astra::Matrix m(2, 2, {2.0, 4.0, 6.0, 8.0});
+astra::Matrix result = m / 2.0; // Divides each element by 2.
 ```
 
-### Get the product of all elements
-```cpp
+### Stream insertion operator (`<<`)
+Prints the matrix to an output stream.
 
-double prod() const;
+```cpp
+friend std::ostream& operator<<(std::ostream& os, const Matrix& mat);
 ```
-**Behavior:**
-Returns the product of all elements in the matrix.
+**Returns:** The output stream with the matrix representation.
 
-**Usage:**
+**Params:**
+- `os`: The output stream.
+- `mat`: The matrix to output.
+
+**Example usage:**
 ```cpp
-
-Matrix mat(2, 2, {1, 2, 3, 4});
-double product = mat.prod(); // product = 24
-```
-### Get the trace of the matrix
-```cpp
-
-double trace() const;
-```
-**Behavior:**
-Returns the sum of the principal diagonal elements of the matrix. Throws an exception if the matrix is not square.
-
-**Usage:**
-```cpp
-Matrix mat(3, 3, {1, 0, 0, 0, 5, 0, 0, 0, 9});
-double tr = mat.trace(); // tr = 15
+astra::Matrix m(2, 2, {1.0, 2.0, 3.0, 4.0});
+std::cout << m; // Prints the matrix.
 ```
 
-### Get the product of the diagonal elements
-```cpp
-double principal_prod() const;
-```
-**Behavior:**
-Returns the product of the principal diagonal elements of the matrix. Throws an exception if the matrix is not square.
+### Stream extraction operator (`>>`)
+Reads a matrix from an input stream.
 
-**Usage:**
 ```cpp
-Matrix mat(3, 3, {1, 0, 0, 0, 5, 0, 0, 0, 9});
-double prod = mat.principal_prod(); // prod = 45
+friend std::istream& operator>>(std::istream& in, Matrix& mat);
 ```
+**Returns:** The input stream with the matrix data read.
 
-### Get the average of all elements
-```cpp
-double avg() const;
-```
-**Behavior:**
-Returns the average of all elements in the matrix. Throws an exception if the matrix has zero rows or columns.
+**Params:**
+- `in`: The input stream.
+- `mat`: The matrix to populate with values.
 
-**Usage:**
+**Example usage:**
 ```cpp
-Matrix mat(2, 2, {1, 2, 3, 4});
-double average = mat.avg(); // average = 2.5
+astra::Matrix m(2, 2);
+std::cin >> m; // Reads matrix elements from input.
 ```
 
-### Get the minimum element
-```cpp
-double min() const;
-```
-**Behavior:**
-Returns the minimum value in the matrix.
-
-**Usage:**
-```cpp
-Matrix mat(2, 2, {1, -2, 3, 4});
-double minimum = mat.min(); // minimum = -2
-```
-### Get the maximum element
-```cpp
-double max() const;
-```
-**Behavior:**
-Returns the maximum value in the matrix.
-
-**Usage:**
-```cpp
-Matrix mat(2, 2, {1, -2, 3, 4});
-double maximum = mat.max(); // maximum = 4
-```
-
-### Check if the matrix is square
-```cpp
-bool is_square() const;
-```
-**Behavior:**
-Returns `true` if the number of rows equals the number of columns.
-
-**Usage:**
-```cpp
-Matrix mat(3, 3);
-if (mat.is_square()) { /* Matrix is square */ }
-```
-### Check if the matrix is identity
-```cpp
-bool is_identity() const;
-```
-**Behavior:**
-Returns `true` if the matrix is square and all diagonal elements are 1 with all other elements 0.
-
-**Usage:**
-```cpp
-Matrix mat = Matrix::identity(3);
-if (mat.is_identity()) { /* Matrix is an identity matrix */ }
-```
-### Check if the matrix is symmetric
-```cpp
-bool is_symmetric() const;
-```
-**Behavior:**
-Returns `true` if the matrix is square and symmetric about its diagonal.
-
-**Usage:**
-```cpp
-Matrix mat(2, 2, {1, 2, 2, 1});
-if (mat.is_symmetric()) { /* Matrix is symmetric */ }
-```
-### Check if the matrix is diagonal
-```cpp
-bool is_diagonal() const;
-```
-**Behavior:**
-Returns `true` if the matrix is square and all non-diagonal elements are 0.
-
-**Usage:**
-```cpp
-Matrix mat(2, 2, {1, 0, 0, 4});
-if (mat.is_diagonal()) { /* Matrix is diagonal */ }
-```
-
-### Check if the matrix is upper triangular
-```cpp
-bool is_upper_triangular() const;
-```
-**Behavior:**
-Returns `true` if the matrix is square and all elements below the diagonal are 0.
-
-**Usage:**
-```cpp
-Matrix mat(3, 3, {1, 2, 3, 0, 5, 6, 0, 0, 9});
-if (mat.is_upper_triangular()) { /* Matrix is upper triangular */ }
-```
-
-### Check if the matrix is lower triangular
-```cpp
-bool is_lower_triangular() const;
-```
-**Behavior:**
-Returns `true` if the matrix is square and all elements above the diagonal are 0.
-
-**Usage:**
-```cpp
-Matrix mat(3, 3, {1, 0, 0, 4, 5, 0, 7, 8, 9});
-if (mat.is_lower_triangular()) { /* Matrix is lower triangular */ }
-```
-
-### Check if the matrix is triangular
-```cpp
-bool is_triangular() const;
-```
-**Behavior:**
-Returns `true` if the matrix is either upper triangular or lower triangular.
-
-**Usage:**
-```cpp
-Matrix mat(3, 3, {1, 2, 0, 0, 5, 6, 0, 0, 9});
-if (mat.is_triangular()) { /* Matrix is triangular */ }
-```
-
-### Check if the matrix is zero
-```cpp
-bool is_zero() const;
-```
-**Behavior:**
-Returns `true` if all elements in the matrix are 0.
-
-**Usage:**
-```cpp
-Matrix mat(2, 2);
-if (mat.is_zero()) { /* Matrix is a zero matrix */ }
-```
-
-### Check if the matrix is singular
-```cpp
-bool is_singular() const;
-```
-**Behavior:**
-Returns `true` if the matrix is square and has no inverse (determinant is 0).
-
-**Usage:**
-```cpp
-Matrix mat(2, 2, {1, 2, 2, 4});
-if (mat.is_singular()) { /* Matrix is singular */ }
-```
-
-### Check if the matrix is invertible
-```cpp
-bool is_invertible() const;
-```
-**Behavior:**
-Returns `true` if the matrix is square and has an inverse (determinant is not 0).
-
-**Usage:**
-```cpp
-Matrix mat(2, 2, {1, 2, 3, 4});
-if (mat.is_invertible()) { /* Matrix is invertible */ }
-```
