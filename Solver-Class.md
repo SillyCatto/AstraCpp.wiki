@@ -1,4 +1,4 @@
-**Utility class for solving linear systems of equations.**
+**Utility class for solving linear systems of equations.**\
 Provides static methods for solving systems of linear equations of the form \(Ax = b\) using LU decomposition and forward/backward substitution.
 
 ## Methods
