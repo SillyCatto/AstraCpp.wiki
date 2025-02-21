@@ -1,4 +1,4 @@
-### Utility Class for Matrix Decompositions
+**Utility Class for Matrix Decompositions**
 Provides functions and utilities for matrix decompositions such as PA=LU.
 
 ```cpp
