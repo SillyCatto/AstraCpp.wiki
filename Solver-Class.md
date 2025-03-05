@@ -72,6 +72,14 @@ static Vector solve(Matrix A, Vector b)
 
 #### Example Usage:
 ```cpp
+/*
+we have the linear equations:
+1x + 2y - 1z + 5w = 22  
+3x + 6y - 3z - 2w = -2  
+7x - 5y + 3z - 1w = 2 
+5x + 10y + 2z - 7w = 3
+*/
+
 astra::Matrix coeff_mat(4, 4,
     {
         1, 2, -1, 5,
