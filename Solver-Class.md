@@ -70,5 +70,25 @@ static Vector solve(Matrix A, Vector b)
 - `astra::internals::exceptions::non_square_matrix` if \( A \) is not square.
 - `astra::internals::exceptions::variable_and_value_number_mismatch` if the dimensions of \( A \) and \( b \) do not match.
 
+#### Example Usage:
+```cpp
+astra::Matrix coeff_mat(4, 4,
+    {
+        1, 2, -1, 5,
+        3, 6, -3, -2,
+        7, -5, 3, -1,
+        5, 10, 2, -7
+    }
+
+);
+
+astra::Vector constants{22, -2, 2, 3};
+
+auto res = astra::Solver::solve(coeff_mat, constants);
+
+std::cout << "Solution:\n";
+std::cout << res;
+```
+
 ---
 
