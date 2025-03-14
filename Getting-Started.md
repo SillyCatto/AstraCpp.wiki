@@ -4,13 +4,13 @@ AstraCpp provides multiple ways for users to get started with the library. Wheth
 For ease of use, pre-built binaries for Microsoft Visual Studio (MSVC) will be available on the [Releases](https://github.com/SillyCatto/AstraCpp/releases) page. Users can download the appropriate ZIP file, extract its contents, and include the library in their projects as needed.
 
 ### Building from Source
-Users who prefer to build the library from source can do so using Visual Studio 2022 or MinGW-GCC.
+Users who prefer to build the library from source can do so using Visual Studio 2022 or GNU g++.
 
 - #### Building with Visual Studio 2022
     Download the repo and open the `.sln` VS project, then compile it. The binaries will be available in the `project-root/bin` folder.
 
-- #### Building with MinGW-GCC
-    The repository does not provide out-of-the-box support for MinGW-GCC. However, a separate ZIP package (`AstraCpp-mingw-src.zip`) will be available in the [Releases](https://github.com/SillyCatto/AstraCpp/releases) page. This package contains the source files and a folder structure setup for easy compilation with MinGW-GCC, including build scripts.
+- #### Building with GNU g++
+    The repository does not provide out-of-the-box support for GNU g++. However, a separate ZIP package (`AstraCpp-mingw-src.zip`) will be available in the [Releases](https://github.com/SillyCatto/AstraCpp/releases) page. This package contains the source files and a folder structure setup for easy compilation with GNU g++, including build scripts.
 
   - #### Manual Compilation Commands
     To manually compile the library using `g++` and get the static library `libAstraCpp.a` file, run the following commands:
@@ -44,7 +44,7 @@ Users who prefer to build the library from source can do so using Visual Studio 
 
     You're done!
 
-  - #### For MinGW-GCC
+  - #### For GNU g++
     **Example folder structure:**
     ```
     .
